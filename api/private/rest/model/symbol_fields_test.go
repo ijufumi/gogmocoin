@@ -26,6 +26,22 @@ func Test_UnmarshalAccountAssetsRes(t *testing.T) {
 	assert.Equal(t, "4.0002", res.Data[1].Amount.String())
 }
 
+func Test_UnmarshalAccountAssetsRes_Withdrawable(t *testing.T) {
+	body := `{"status":0,"data":[
+		{"amount":"993982448","available":"993982448","conversionRate":"1","symbol":"JPY"},
+		{"amount":"4.0002","available":"4.0002","withdrawable":"3.5002","conversionRate":"859614","symbol":"BTC"},
+		{"amount":"10","available":"10","withdrawable":"10","conversionRate":"300","symbol":"MNT"}
+	],"responsetime":"2019-03-19T02:15:06.055Z"}`
+
+	var res AccountAssetsRes
+	assert.NoError(t, json.Unmarshal([]byte(body), &res))
+	assert.Nil(t, res.Data[0].Withdrawable)
+	if assert.NotNil(t, res.Data[1].Withdrawable) {
+		assert.Equal(t, "3.5002", res.Data[1].Withdrawable.String())
+	}
+	assert.Equal(t, consts.SymbolMNT, res.Data[2].Symbol)
+}
+
 func Test_UnmarshalOrdersRes(t *testing.T) {
 	body := `{"status":0,"data":{"list":[{
 		"orderId":223456789,"rootOrderId":223456789,"symbol":"BTC_JPY","side":"BUY",
