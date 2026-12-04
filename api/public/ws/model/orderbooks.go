@@ -22,7 +22,7 @@ func NewOrderBooksReq(command consts.WebSocketCommand, channel consts.WebSocketC
 // OrderBooksReq is request of orderbooks.
 type OrderBooksReq struct {
 	model.WebsocketRequestCommon
-	consts.Symbol `json:"symbol"`
+	Symbol consts.Symbol `json:"symbol"`
 }
 
 // OrderBooksRes is response of orderbooks.

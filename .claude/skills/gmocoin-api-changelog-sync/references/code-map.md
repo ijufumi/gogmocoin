@@ -108,12 +108,10 @@ SymbolDAI = Symbol("DAI")
   (例: `OrderWithOptions(ctx, req model.OrderReq)` のような形)を足すか、既存のオプション引数の仕組みがあればそれに乗る。
   どちらにするかはリポジトリ内に前例があるかを `grep` して合わせる。前例がなければ計画の段階でユーザーに案を示す。
 - レスポンスへのフィールド追加は struct にフィールドを足すだけで後方互換。
-- **`consts.Symbol` を名前なしで埋め込まない**。`AccountAssetsRes` や `AccountTradingVolumeRes` は
-  `consts.Symbol \`json:"symbol"\`` と匿名埋め込みしている。そのため `Symbol.UnmarshalJSON` が要素全体に
-  昇格し、要素オブジェクトを丸ごと銘柄として読もうとしてパースに失敗する（既存バグ。作成時点で
-  `Test_MarshalAccountTradingVolumeResponse_Success` が main でも落ちる）。
-  新しいコードでは必ず `Symbol consts.Symbol \`json:"symbol"\`` と名前付きにする。
-  既存箇所の修正は更新履歴とは別件なので、日付のコミットには混ぜずに報告する。
+- **`consts` の型を名前なしで埋め込まない**。`consts.Symbol \`json:"symbol"\`` のように匿名で埋め込むと、
+  `(*Symbol).UnmarshalJSON` が外側の struct に昇格し、要素オブジェクトを丸ごと銘柄として読もうとして
+  パースに失敗する（以前、資産残高・注文・約定などのレスポンスがすべてこの状態だった）。
+  必ず `Symbol consts.Symbol \`json:"symbol"\`` と名前付きにする。
 - テスト: 新しいレスポンス model は、ドキュメントの Response example(`section` サブコマンドの ```json)を
   `model/<name>_test_success.json` として置き、unmarshal テストを書く(`account_trading_volume_test.go` が手本)。
   新しい銘柄や列挙値は、その値を含む JSON が unmarshal できることをテストする。

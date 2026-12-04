@@ -21,7 +21,7 @@ func NewTickerReq(command consts.WebSocketCommand, channel consts.WebSocketChann
 // TickerReq is request of ticker.
 type TickerReq struct {
 	model.WebsocketRequestCommon
-	consts.Symbol `json:"symbol"`
+	Symbol consts.Symbol `json:"symbol"`
 }
 
 // TickerRes is response of ticker.
