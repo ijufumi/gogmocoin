@@ -1,0 +1,102 @@
+# GMOコイン API 更新履歴の定期取り込み
+# 毎月1日に gmocoin-api-changelog-sync スキルを CI モードで実行する。
+# 自動で進められる日付は PR に、設計判断が要る日付は Issue にする
+# （振る舞いの詳細は .claude/skills/gmocoin-api-changelog-sync/SKILL.md の「CI モード」）。
+name: GMO API changelog sync
+
+on:
+  schedule:
+    - cron: "0 0 1 * *" # 毎月1日 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gmo-api-changelog-sync
+  cancel-in-progress: false
+
+env:
+  SCRIPT: .claude/skills/gmocoin-api-changelog-sync/scripts/gmo_docs.py
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write # claude-code-action が GitHub App のトークンを取得するため
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # 取り込み済みの日付はコミットトレーラーから読むので、履歴をすべて取得する
+          fetch-depth: 0
+
+      - name: Check pending changelog dates
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open_prs=$(gh pr list --state open --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("feat/gmo-api-changelog-"))] | length')
+          if [ "$open_prs" != "0" ]; then
+            echo "A changelog sync PR is still open; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! python3 -I "$SCRIPT" synced; then
+            echo "No baseline recorded; Claude will open an issue."
+            echo "dates=(no baseline)" >> "$GITHUB_OUTPUT"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          dates=$(python3 -I "$SCRIPT" pending --format dates | xargs)
+          # 外部ドキュメント由来の値をプロンプトに入れるので、日付の形だけを通す
+          if [ -n "$dates" ] && ! [[ "$dates" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}( [0-9]{4}-[0-9]{2}-[0-9]{2})*$ ]]; then
+            echo "::error::Unexpected output from pending: $dates"
+            exit 1
+          fi
+          if [ -z "$dates" ]; then
+            echo "No pending changelog dates."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Pending: $dates"
+            echo "dates=$dates" >> "$GITHUB_OUTPUT"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Go
+        if: steps.check.outputs.run == 'true'
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            go.mod
+
+      - name: Run Claude Code
+        if: steps.check.outputs.run == 'true'
+        uses: anthropics/claude-code-action@51ea8ea73a139f2a74ff649e3092c25a904aed7e # v1.0.123
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            gmocoin-api-changelog-sync スキルを「CI モード」で実行してください。
+            これは GitHub Actions の定期実行で、質問に答えられる人はいません。
+            SKILL.md の「CI モード」の節に従い、ユーザーへの確認の代わりにそこに書かれた判断で進めてください。
+
+            - 未対応の日付: ${{ steps.check.outputs.dates }}
+            - 自動で進められる日付は日付ごとにコミットし、`feat/gmo-api-changelog-<最新の取り込み日付>`
+              ブランチを push して main 向けの PR を作成する。
+            - 設計判断が要る日付は実装せず、日付ごとに Issue を作成する（同じ日付の Issue が開いていれば作らない）。
+            - 最後に、取り込んだ日付、Issue に回した日付、作成した PR と Issue の URL をまとめて出力する。
+          # 外部ドキュメントの内容を読むので、push 先や実行できるコマンドを必要な範囲に絞る
+          claude_args: >-
+            --allowedTools
+            "Skill,Read,Edit,Write,Glob,Grep,TodoWrite,Bash(python3 -I .claude/skills/gmocoin-api-changelog-sync/scripts/gmo_docs.py *),Bash(go build *),Bash(go vet *),Bash(go test *),Bash(gofmt *),Bash(git status*),Bash(git diff*),Bash(git log *),Bash(git switch -c feat/gmo-api-changelog-*),Bash(git add *),Bash(git commit *),Bash(git restore *),Bash(git reset --hard HEAD),Bash(git push -u origin HEAD),Bash(gh pr create *),Bash(gh pr list *),Bash(gh issue create *),Bash(gh issue list *)"
+            --disallowedTools
+            "WebFetch,WebSearch,Bash(git -c *),Bash(git config *),Bash(git push origin main*),Bash(go run *),Bash(go generate *),Bash(git push *:*),Edit(.git/**),Write(.git/**)"
