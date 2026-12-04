@@ -26,6 +26,13 @@ https://api.coin.z.com/docs
 * `/private/v1/account/margin`
 * `/private/v1/account/assets`
 * `/private/v1/account/exchangeFee/history`
+* `/private/v1/account/withdrawal/crypto/addresses`
+* `/private/v1/account/withdrawal/crypto/purposes`
+* `/private/v1/account/withdrawal/crypto/nations`
+* `/private/v1/account/withdrawal/crypto/provinces`
+* `/private/v1/account/withdrawal/crypto`
+* `/private/v1/account/withdrawal/crypto/status`
+* `/private/v1/account/withdrawal/crypto/cancel`
 * `/private/v1/orders`
 * `/private/v1/activeOrders`
 * `/private/v1/executions`
