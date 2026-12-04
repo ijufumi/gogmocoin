@@ -18,7 +18,7 @@ Linting uses `golangci-lint` (run via CI, install locally with `go install githu
 
 ## Commit Convention
 
-Uses **conventional commits** enforced by commitlint: locally via a husky `commit-msg` hook (`.husky/commit-msg`, installed by `npm install`), and on pull requests via `.github/workflows/commitlint.yml`. Commit messages must follow the format: `type: description` (e.g., `feat: add new endpoint`, `fix: correct symbol parsing`), with body lines of at most 100 characters. Semantic-release auto-publishes GitHub releases from `main` (release CI runs on Node.js 26).
+Uses **conventional commits** enforced by commitlint: locally via a husky `commit-msg` hook (`.husky/commit-msg`, installed by `npm install`), and on pull requests via `.github/workflows/commitlint.yml`. Commit messages must follow the format: `type: description` (e.g., `feat: add new endpoint`, `fix: correct symbol parsing`), with body lines of at most 100 characters. Pushes to `main` that touch `api/**`, `go.mod` or `go.sum` are released automatically by `.github/workflows/release.yml`: `svu` picks the next version from the commits (breaking change → major, `feat` → minor, `fix`/`perf`/`revert` → patch, anything else → no release), `git-cliff` writes the release notes from `cliff.toml`, and `gh release create` publishes the tag and GitHub release. Node.js is only used for commitlint and husky.
 
 ## Architecture
 

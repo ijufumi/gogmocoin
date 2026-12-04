@@ -9,22 +9,86 @@ on:
       - 'go.sum'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  SVU_VERSION: v3.4.4
+  GIT_CLIFF_VERSION: 2.14.2
+  GIT_CLIFF_SHA512: 26d1f7c8ea2400f2ccb0b2e7f321635f600b583bf4cd1f7afaa5e8c24068ad1088a2504e0a4d9f4333d4bb20a80329327d9462634343ee3af91e1a7fbdc6f18a
+
 jobs:
   release:
     name: Release
+    # Releases are cut from main only, also for manual runs.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
-      - name: Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
-          node-version: 26
-      - name: Install dependencies
-        run: npm ci
-      - name: Release
+          go-version: stable
+          cache: false
+
+      - name: Install svu
+        run: go install "github.com/caarlos0/svu/v3@${SVU_VERSION}"
+
+      - name: Install git-cliff
+        run: |
+          archive="git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          curl --silent --show-error --fail --location --output "${RUNNER_TEMP}/${archive}" \
+            "https://github.com/orhun/git-cliff/releases/download/v${GIT_CLIFF_VERSION}/${archive}"
+          echo "${GIT_CLIFF_SHA512}  ${RUNNER_TEMP}/${archive}" | sha512sum --check --strict
+          tar -xzf "${RUNNER_TEMP}/${archive}" -C "${RUNNER_TEMP}"
+          echo "${RUNNER_TEMP}/git-cliff-${GIT_CLIFF_VERSION}" >> "${GITHUB_PATH}"
+
+      # Same rules as semantic-release's commit-analyzer: a breaking change bumps
+      # major, feat bumps minor, fix bumps patch. svu does not count perf or
+      # revert commits, so those bump patch here.
+      - name: Determine next version
+        id: version
+        run: |
+          current="$(svu current)"
+          next="$(svu next)"
+          if [ "${next}" = "${current}" ] &&
+            git log --format=%s "${current}..HEAD" | grep -qE '^(perf|revert)(\(.+\))?:'; then
+            next="$(svu patch)"
+          fi
+          echo "current=${current}" >> "${GITHUB_OUTPUT}"
+          echo "next=${next}" >> "${GITHUB_OUTPUT}"
+          if [ "${next}" = "${current}" ]; then
+            echo "release=false" >> "${GITHUB_OUTPUT}"
+            echo "No release: no feat, fix, perf, revert or breaking change since ${current}." >> "${GITHUB_STEP_SUMMARY}"
+          else
+            echo "release=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Generate release notes
+        if: steps.version.outputs.release == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          git-cliff --unreleased --tag "${NEXT}" --strip all --output "${RUNNER_TEMP}/release-notes.md"
+          cat "${RUNNER_TEMP}/release-notes.md" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Create GitHub release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          gh release create "${NEXT}" \
+            --target "${GITHUB_SHA}" \
+            --title "${NEXT}" \
+            --notes-file "${RUNNER_TEMP}/release-notes.md"
