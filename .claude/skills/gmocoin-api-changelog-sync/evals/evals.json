@@ -1,0 +1,38 @@
+{
+  "skill_name": "gmocoin-api-changelog-sync",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "https://api.coin.z.com/docs/#changelogs の 2026-10-31 と 2026-11-07 の更新履歴をコードに取り込んでください。",
+      "expected_output": "日付ごとに1コミット。2026-10-31: MNT/MNT_JPY/BNB/BNB_JPY を const と allSymbols に追加し fix コミット。2026-11-07: FIL/SAND/CHZ を削除せず Deprecated を付与（allSymbols に残す）。各コミットに GMO-Changelog トレーラー。build/test が通る。",
+      "files": [],
+      "assertions": [
+        "One commit per changelog date (2 commits)",
+        "Commits carry GMO-Changelog trailers for 2026-10-31 and 2026-11-07",
+        "MNT, MNT_JPY, BNB, BNB_JPY constants added",
+        "New symbols also added to allSymbols (else UnmarshalJSON rejects them)",
+        "FIL/SAND/CHZ kept (not deleted from consts or allSymbols)",
+        "FIL/SAND/CHZ marked Deprecated",
+        "No breaking-change commit",
+        "A test covers the new symbols",
+        "gofmt/build/vet/test pass"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "GMOコインAPIの更新履歴 2026-10-10 の clientOrderId 対応を取り込んでほしい",
+      "expected_output": "order/closeOrder/closeBulkOrder のリクエストと orders/executions のパラメータ、各レスポンス・WSイベントに clientOrderId を追加。既存の公開メソッドのシグネチャは変えない（後方互換）。feat コミット1つに GMO-Changelog: 2026-10-10 トレーラー。テスト追加、build/test が通る。",
+      "files": [],
+      "assertions": [
+        "clientOrderId added to order / closeOrder / closeBulkOrder requests",
+        "clientOrderId accepted as a query parameter by orders and executions",
+        "clientOrderId added to all six response / event models",
+        "Existing exported method signatures unchanged (backward compatible)",
+        "Exactly one commit records GMO-Changelog: 2026-10-10",
+        "The 2026-10-10 commit is feat (minor release) and nothing is breaking",
+        "Tests added for clientOrderId",
+        "gofmt/build/vet/test pass"
+      ]
+    }
+  ]
+}
