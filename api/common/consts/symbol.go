@@ -102,6 +102,14 @@ const (
 	SymbolZPGAG = Symbol("ZPGAG")
 	// SymbolZPGPT is the spot trading symbol for Zipangcoin Platinum.
 	SymbolZPGPT = Symbol("ZPGPT")
+	// SymbolMNT is the spot trading symbol for Mantle.
+	SymbolMNT = Symbol("MNT")
+	// SymbolMNTJPY is the leveraged trading symbol for the MNT/JPY pair.
+	SymbolMNTJPY = Symbol("MNT_JPY")
+	// SymbolBNB is the spot trading symbol for Build and Build.
+	SymbolBNB = Symbol("BNB")
+	// SymbolBNBJPY is the leveraged trading symbol for the BNB/JPY pair.
+	SymbolBNBJPY = Symbol("BNB_JPY")
 	// SymbolNONE is the zero value representing an unspecified symbol.
 	SymbolNONE = Symbol("")
 )
@@ -148,6 +156,10 @@ var allSymbols = []Symbol{
 	SymbolZPG,
 	SymbolZPGAG,
 	SymbolZPGPT,
+	SymbolMNT,
+	SymbolMNTJPY,
+	SymbolBNB,
+	SymbolBNBJPY,
 }
 
 func (c *Symbol) UnmarshalJSON(d []byte) error {
