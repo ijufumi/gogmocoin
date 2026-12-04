@@ -26,6 +26,7 @@
 | symbols | GET /public/v1/symbols | public/rest/symbols.go | |
 | margin | GET /private/v1/account/margin | private/rest/account_margin.go | |
 | assets | GET /private/v1/account/assets | private/rest/account_assets.go | |
+| exchangeFeeHistory | GET /private/v1/account/exchangeFee/history | private/rest/exchange_fee_history.go, model/exchange_fee_history.go | |
 | tradingVolume | GET /private/v1/account/tradingVolume | (model だけ存在: private/rest/model/account_trading_volume.go) | 未実装 |
 | orders | GET /private/v1/orders | private/rest/orders.go | |
 | active-orders | GET /private/v1/activeOrders | private/rest/active_orders.go | |
@@ -44,7 +45,7 @@
 作成時点で未実装のもの(変更履歴に出てきたら「新規エンドポイント」として扱う):
 fiatDepositHistory, fiatWithdrawalHistory, depositHistory, withdrawalHistory, withdrawalAddresses,
 withdrawalPurposes, withdrawalNations, withdrawalProvinces, withdrawal, withdrawalStatus,
-cancelWithdrawal, exchangeFeeHistory, transfer, cancel-orders, cancel-bulk-order, tradingVolume。
+cancelWithdrawal, transfer, cancel-orders, cancel-bulk-order, tradingVolume。
 ただし「変更履歴に載っている変更を取り込む」のがこのスキルの範囲なので、
 変更履歴の対象期間に出てこない未実装エンドポイントを勝手に実装しないこと。
 

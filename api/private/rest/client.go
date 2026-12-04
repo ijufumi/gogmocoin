@@ -8,6 +8,7 @@ import (
 type Client interface {
 	AccountMargin
 	AccountAssets
+	ExchangeFeeHistory
 
 	Orders
 	ActiveOrders
@@ -31,6 +32,7 @@ type Client interface {
 type client struct {
 	accountMargin
 	accountAssets
+	exchangeFeeHistory
 
 	orders
 	activeOrders
@@ -56,6 +58,8 @@ func NewWithKeys(apiKey, secretKey string) Client {
 	c := &client{
 		accountAssets: newAccountAssets(apiKey, secretKey),
 		accountMargin: newAccountMargin(apiKey, secretKey),
+
+		exchangeFeeHistory: newExchangeFeeHistory(apiKey, secretKey),
 
 		activeOrders:    newActiveOrders(apiKey, secretKey),
 		orders:          newOrders(apiKey, secretKey),

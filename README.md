@@ -25,6 +25,7 @@ https://api.coin.z.com/docs
 
 * `/private/v1/account/margin`
 * `/private/v1/account/assets`
+* `/private/v1/account/exchangeFee/history`
 * `/private/v1/orders`
 * `/private/v1/activeOrders`
 * `/private/v1/executions`
