@@ -32,6 +32,9 @@ const (
 	// SymbolATOM is the spot trading symbol for Cosmos.
 	SymbolATOM = Symbol("ATOM")
 	// SymbolDAI is the spot trading symbol for Dai.
+	//
+	// Deprecated: GMO Coin stopped handling DAI on 2026-06-27 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolDAI = Symbol("DAI")
 	// SymbolFCR is the spot trading symbol for FC Ryukyu Coin.
 	SymbolFCR = Symbol("FCR")
