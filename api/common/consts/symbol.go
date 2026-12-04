@@ -26,12 +26,18 @@ const (
 	// SymbolOMG is the spot trading symbol for OMG Network.
 	SymbolOMG = Symbol("OMG")
 	// SymbolXTZ is the spot trading symbol for Tezos.
+	//
+	// Deprecated: GMO Coin stopped handling XTZ on 2026-07-25 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolXTZ = Symbol("XTZ")
 	// SymbolDOT is the spot trading symbol for Polkadot.
 	SymbolDOT = Symbol("DOT")
 	// SymbolATOM is the spot trading symbol for Cosmos.
 	SymbolATOM = Symbol("ATOM")
 	// SymbolDAI is the spot trading symbol for Dai.
+	//
+	// Deprecated: GMO Coin stopped handling DAI on 2026-06-27 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolDAI = Symbol("DAI")
 	// SymbolFCR is the spot trading symbol for FC Ryukyu Coin.
 	SymbolFCR = Symbol("FCR")
@@ -74,12 +80,24 @@ const (
 	// SymbolJPY is the symbol for Japanese Yen.
 	SymbolJPY = Symbol("JPY")
 	// SymbolFLR is the spot trading symbol for Flare.
+	//
+	// Deprecated: GMO Coin stopped handling FLR on 2026-07-25 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolFLR = Symbol("FLR")
 	// SymbolFIL is the spot trading symbol for Filecoin.
+	//
+	// Deprecated: GMO Coin stopped handling FIL on 2026-11-07 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolFIL = Symbol("FIL")
 	// SymbolSAND is the spot trading symbol for The Sandbox.
+	//
+	// Deprecated: GMO Coin stopped handling SAND on 2026-11-07 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolSAND = Symbol("SAND")
 	// SymbolCHZ is the spot trading symbol for Chiliz.
+	//
+	// Deprecated: GMO Coin stopped handling CHZ on 2026-11-07 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolCHZ = Symbol("CHZ")
 	// SymbolSUI is the spot trading symbol for Sui.
 	SymbolSUI = Symbol("SUI")
@@ -93,6 +111,14 @@ const (
 	SymbolZPGAG = Symbol("ZPGAG")
 	// SymbolZPGPT is the spot trading symbol for Zipangcoin Platinum.
 	SymbolZPGPT = Symbol("ZPGPT")
+	// SymbolMNT is the spot trading symbol for Mantle.
+	SymbolMNT = Symbol("MNT")
+	// SymbolMNTJPY is the leveraged trading symbol for the MNT/JPY pair.
+	SymbolMNTJPY = Symbol("MNT_JPY")
+	// SymbolBNB is the spot trading symbol for Build and Build.
+	SymbolBNB = Symbol("BNB")
+	// SymbolBNBJPY is the leveraged trading symbol for the BNB/JPY pair.
+	SymbolBNBJPY = Symbol("BNB_JPY")
 	// SymbolNONE is the zero value representing an unspecified symbol.
 	SymbolNONE = Symbol("")
 )
@@ -139,6 +165,10 @@ var allSymbols = []Symbol{
 	SymbolZPG,
 	SymbolZPGAG,
 	SymbolZPGPT,
+	SymbolMNT,
+	SymbolMNTJPY,
+	SymbolBNB,
+	SymbolBNBJPY,
 }
 
 func (c *Symbol) UnmarshalJSON(d []byte) error {

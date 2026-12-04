@@ -1,0 +1,13 @@
+{
+  "clientOrderId": "withdrawal002",
+  "symbol": "BTC",
+  "addressId": 850509,
+  "sendAmount": "0.05",
+  "purposeCode": 13,
+  "tradeDetails": {
+    "receiverLocation": { "countryCode": "JPN", "regionCode": "010", "cityName": null },
+    "itemName": "食料品",
+    "originLocation": { "countryCode": "CHN", "regionCode": "004", "cityName": null },
+    "shipmentLocation": { "countryCode": "CAN", "regionCode": null, "cityName": "Vancouver" }
+  }
+}

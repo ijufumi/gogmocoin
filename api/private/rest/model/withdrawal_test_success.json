@@ -1,0 +1,17 @@
+{
+  "status": 0,
+  "data": {
+    "orderId": 26145170,
+    "clientOrderId": "withdrawal001",
+    "symbol": "ETH",
+    "addressId": 858872,
+    "sendAmount": "0.1",
+    "fee": "0.0004",
+    "apiFee": "0.0004",
+    "apiFeeJpy": "220",
+    "rate": "550000",
+    "status": "UNDER_REVIEW",
+    "acceptedAt": "2026-11-14T02:00:00.000Z"
+  },
+  "responsetime": "2026-11-14T02:00:00.456Z"
+}

@@ -26,6 +26,14 @@
 | symbols | GET /public/v1/symbols | public/rest/symbols.go | |
 | margin | GET /private/v1/account/margin | private/rest/account_margin.go | |
 | assets | GET /private/v1/account/assets | private/rest/account_assets.go | |
+| exchangeFeeHistory | GET /private/v1/account/exchangeFee/history | private/rest/exchange_fee_history.go, model/exchange_fee_history.go | |
+| withdrawalAddresses | GET /private/v1/account/withdrawal/crypto/addresses | private/rest/withdrawal_addresses.go, model/withdrawal_addresses.go | |
+| withdrawalPurposes | GET /private/v1/account/withdrawal/crypto/purposes | private/rest/withdrawal_purposes.go, model/withdrawal_purposes.go | |
+| withdrawalNations | GET /private/v1/account/withdrawal/crypto/nations | private/rest/withdrawal_nations.go, model/withdrawal_nations.go | |
+| withdrawalProvinces | GET /private/v1/account/withdrawal/crypto/provinces | private/rest/withdrawal_provinces.go, model/withdrawal_provinces.go | |
+| withdrawal | POST /private/v1/account/withdrawal/crypto | private/rest/withdrawal.go, model/withdrawal.go | 入力検証は validateWithdrawalReq |
+| withdrawalStatus | GET /private/v1/account/withdrawal/crypto/status | private/rest/withdrawal_status.go, model/withdrawal_status.go | |
+| cancelWithdrawal | POST /private/v1/account/withdrawal/crypto/cancel | private/rest/cancel_withdrawal.go, model/cancel_withdrawal.go | |
 | tradingVolume | GET /private/v1/account/tradingVolume | (model だけ存在: private/rest/model/account_trading_volume.go) | 未実装 |
 | orders | GET /private/v1/orders | private/rest/orders.go | |
 | active-orders | GET /private/v1/activeOrders | private/rest/active_orders.go | |
@@ -42,9 +50,7 @@
 | ws-auth-post / -put / -delete | /private/v1/ws-auth | private/rest/ws_auth.go | |
 
 作成時点で未実装のもの(変更履歴に出てきたら「新規エンドポイント」として扱う):
-fiatDepositHistory, fiatWithdrawalHistory, depositHistory, withdrawalHistory, withdrawalAddresses,
-withdrawalPurposes, withdrawalNations, withdrawalProvinces, withdrawal, withdrawalStatus,
-cancelWithdrawal, exchangeFeeHistory, transfer, cancel-orders, cancel-bulk-order, tradingVolume。
+fiatDepositHistory, fiatWithdrawalHistory, depositHistory, withdrawalHistory, transfer, cancel-orders, cancel-bulk-order, tradingVolume。
 ただし「変更履歴に載っている変更を取り込む」のがこのスキルの範囲なので、
 変更履歴の対象期間に出てこない未実装エンドポイントを勝手に実装しないこと。
 

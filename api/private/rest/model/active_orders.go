@@ -15,6 +15,7 @@ type ActiveOrdersRes struct {
 		List             []struct {
 			RootOrderID   int64                `json:"rootOrderId"`
 			OrderID       int64                `json:"orderId"`
+			ClientOrderID string               `json:"clientOrderId"`
 			Symbol        consts.Symbol        `json:"symbol"`
 			Side          consts.Side          `json:"side"`
 			OrderType     consts.OrderType     `json:"orderType"`

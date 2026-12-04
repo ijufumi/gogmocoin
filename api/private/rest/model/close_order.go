@@ -13,6 +13,9 @@ type CloseOrderReq struct {
 	ExecutionType  consts.ExecutionType `json:"executionType"`
 	Price          *decimal.Decimal     `json:"price,omitempty"`
 	SettlePosition []SettlePosition     `json:"settlePosition"`
+	// ClientOrderID is an optional order identifier chosen by the client: up to 36
+	// alphanumeric characters, case-sensitive and unique within the account.
+	ClientOrderID string `json:"clientOrderId,omitempty"`
 }
 
 // SettlePosition specifies a position and the size to settle when closing.

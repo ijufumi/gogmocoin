@@ -1,0 +1,22 @@
+{
+  "status": 0,
+  "data": {
+    "list": [
+      {
+        "purposeCode": 2,
+        "name": "暗号資産の保管",
+        "nameEn": "Storage of crypto assets",
+        "requiresText": false,
+        "requiresTradeDetails": false
+      },
+      {
+        "purposeCode": 13,
+        "name": "輸入品代金の支払い",
+        "nameEn": "Payment for imported goods",
+        "requiresText": false,
+        "requiresTradeDetails": true
+      }
+    ]
+  },
+  "responsetime": "2026-11-14T02:00:00.456Z"
+}

@@ -8,6 +8,15 @@ import (
 type Client interface {
 	AccountMargin
 	AccountAssets
+	ExchangeFeeHistory
+
+	WithdrawalAddresses
+	WithdrawalPurposes
+	WithdrawalNations
+	WithdrawalProvinces
+	Withdrawal
+	WithdrawalStatus
+	CancelWithdrawal
 
 	Orders
 	ActiveOrders
@@ -31,6 +40,15 @@ type Client interface {
 type client struct {
 	accountMargin
 	accountAssets
+	exchangeFeeHistory
+
+	withdrawalAddresses
+	withdrawalPurposes
+	withdrawalNations
+	withdrawalProvinces
+	withdrawal
+	withdrawalStatus
+	cancelWithdrawal
 
 	orders
 	activeOrders
@@ -56,6 +74,16 @@ func NewWithKeys(apiKey, secretKey string) Client {
 	c := &client{
 		accountAssets: newAccountAssets(apiKey, secretKey),
 		accountMargin: newAccountMargin(apiKey, secretKey),
+
+		exchangeFeeHistory: newExchangeFeeHistory(apiKey, secretKey),
+
+		withdrawalAddresses: newWithdrawalAddresses(apiKey, secretKey),
+		withdrawalPurposes:  newWithdrawalPurposes(apiKey, secretKey),
+		withdrawalNations:   newWithdrawalNations(apiKey, secretKey),
+		withdrawalProvinces: newWithdrawalProvinces(apiKey, secretKey),
+		withdrawal:          newWithdrawal(apiKey, secretKey),
+		withdrawalStatus:    newWithdrawalStatus(apiKey, secretKey),
+		cancelWithdrawal:    newCancelWithdrawal(apiKey, secretKey),
 
 		activeOrders:    newActiveOrders(apiKey, secretKey),
 		orders:          newOrders(apiKey, secretKey),

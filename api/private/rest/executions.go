@@ -18,6 +18,8 @@ type Executions interface {
 	ExecutionsByOrderIDWithContext(ctx context.Context, orderID int64) (*model.ExecutionsRes, error)
 	ExecutionsByExecutionID(executionID int64) (*model.ExecutionsRes, error)
 	ExecutionsByExecutionIDWithContext(ctx context.Context, executionID int64) (*model.ExecutionsRes, error)
+	ExecutionsByClientOrderID(clientOrderID string) (*model.ExecutionsRes, error)
+	ExecutionsByClientOrderIDWithContext(ctx context.Context, clientOrderID string) (*model.ExecutionsRes, error)
 }
 
 func newExecutions(apiKey, secretKey string) executions {
@@ -67,6 +69,30 @@ func (e *executions) ExecutionsWithContext(ctx context.Context, orderID, executi
 		param.Set("executionId", strconv.FormatInt(executionID, 10))
 	}
 
+	return e.get(ctx, param)
+}
+
+// ExecutionsByClientOrderID retrieves executions for the order with the given client order
+// ID using a background context.
+func (e *executions) ExecutionsByClientOrderID(clientOrderID string) (*model.ExecutionsRes, error) {
+	return e.ExecutionsByClientOrderIDWithContext(context.Background(), clientOrderID)
+}
+
+// ExecutionsByClientOrderIDWithContext retrieves executions for the order with the given
+// client order ID using the provided context. Only one client order ID can be given.
+func (e *executions) ExecutionsByClientOrderIDWithContext(ctx context.Context, clientOrderID string) (*model.ExecutionsRes, error) {
+	if err := validateClientOrderID(clientOrderID); err != nil {
+		return nil, fmt.Errorf("[Executions]error:%w", err)
+	}
+
+	param := url.Values{
+		"clientOrderId": {clientOrderID},
+	}
+
+	return e.get(ctx, param)
+}
+
+func (e *executions) get(ctx context.Context, param url.Values) (*model.ExecutionsRes, error) {
 	res, err := e.Get(ctx, param, "/v1/executions")
 	if err != nil {
 		return nil, err

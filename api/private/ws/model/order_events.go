@@ -23,6 +23,7 @@ type OrderEventsReq struct {
 type OrderEventsRes struct {
 	model.PrivateWebsocketResponseCommon
 	OrderID           int64                `json:"orderId"`
+	ClientOrderID     string               `json:"clientOrderId"`
 	Symbol            consts.Symbol        `json:"symbol"`
 	SettleType        consts.SettleType    `json:"settleType"`
 	ExecutionType     consts.ExecutionType `json:"executionType"`
