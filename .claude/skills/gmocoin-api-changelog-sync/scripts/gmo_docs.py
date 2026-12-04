@@ -13,8 +13,9 @@ Subcommands:
                ("GMO-Changelog-Baseline: YYYY-MM-DD": entries up to and
                including that date are treated as already handled).
 
-The docs page is fetched once and cached for an hour under
-$TMPDIR/gmo-docs-cache/ (override with --cache-dir, force with --refresh).
+The docs page is fetched once and cached for an hour in a per-user
+directory, $XDG_CACHE_HOME/gmo-docs or ~/.cache/gmo-docs (override with
+--cache-dir, force a fetch with --refresh).
 Only the Python standard library is used. Run with `python3 -I`.
 """
 
@@ -50,16 +51,25 @@ def load_html(args: argparse.Namespace) -> str:
     if args.html:
         with open(args.html, encoding="utf-8") as f:
             return f.read()
-    cache_dir = args.cache_dir or os.path.join(tempfile.gettempdir(), "gmo-docs-cache")
-    os.makedirs(cache_dir, exist_ok=True)
+    # Per-user cache (not a shared temp dir), so no other user can plant a
+    # cached page for us to read.
+    cache_root = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
+    cache_dir = args.cache_dir or os.path.join(cache_root, "gmo-docs")
+    os.makedirs(cache_dir, mode=0o700, exist_ok=True)
+    st = os.stat(cache_dir)
+    if st.st_uid != os.getuid() or st.st_mode & 0o077:
+        sys.exit(f"refusing to use cache dir {cache_dir}: it must be owned by you with mode 0700")
     path = os.path.join(cache_dir, f"{args.lang}.html")
-    fresh = os.path.exists(path) and time.time() - os.path.getmtime(path) < CACHE_TTL_SECONDS
+    fresh = (os.path.isfile(path) and not os.path.islink(path)
+             and time.time() - os.path.getmtime(path) < CACHE_TTL_SECONDS)
     if args.refresh or not fresh:
         req = urllib.request.Request(DOC_URLS[args.lang], headers={"User-Agent": "gmo-docs-helper"})
         with urllib.request.urlopen(req, timeout=60) as res:
             body = res.read().decode("utf-8")
-        with open(path, "w", encoding="utf-8") as f:
+        fd, tmp = tempfile.mkstemp(dir=cache_dir, suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(body)
+        os.replace(tmp, path)
         return body
     with open(path, encoding="utf-8") as f:
         return f.read()
