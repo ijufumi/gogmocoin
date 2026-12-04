@@ -11,16 +11,17 @@ import (
 type ExecutionsRes struct {
 	Data struct {
 		List []struct {
-			ExecutionID int64             `json:"executionId"`
-			OrderID     int64             `json:"orderId"`
-			Symbol      consts.Symbol     `json:"symbol"`
-			Side        consts.Side       `json:"side"`
-			SettleType  consts.SettleType `json:"settleType"`
-			Size        decimal.Decimal   `json:"size"`
-			Price       decimal.Decimal   `json:"price"`
-			LossGain    decimal.Decimal   `json:"lossGain"`
-			Fee         decimal.Decimal   `json:"fee"`
-			Timestamp   time.Time         `json:"timestamp"`
+			ExecutionID   int64             `json:"executionId"`
+			OrderID       int64             `json:"orderId"`
+			ClientOrderID string            `json:"clientOrderId"`
+			Symbol        consts.Symbol     `json:"symbol"`
+			Side          consts.Side       `json:"side"`
+			SettleType    consts.SettleType `json:"settleType"`
+			Size          decimal.Decimal   `json:"size"`
+			Price         decimal.Decimal   `json:"price"`
+			LossGain      decimal.Decimal   `json:"lossGain"`
+			Fee           decimal.Decimal   `json:"fee"`
+			Timestamp     time.Time         `json:"timestamp"`
 		} `json:"list"`
 	} `json:"data"`
 	model.ResponseCommon

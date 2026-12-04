@@ -23,6 +23,7 @@ type ExecutionEventsReq struct {
 type ExecutionEventsRes struct {
 	model.WebsocketResponseCommon
 	OrderID            int64                `json:"orderId"`
+	ClientOrderID      string               `json:"clientOrderId"`
 	ExecutionID        int64                `json:"executionId"`
 	Symbol             consts.Symbol        `json:"symbol"`
 	SettleType         consts.SettleType    `json:"settleType"`

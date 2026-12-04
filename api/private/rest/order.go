@@ -14,6 +14,8 @@ import (
 type Order interface {
 	Order(symbol consts.Symbol, side consts.Side, executionType consts.ExecutionType, price, size decimal.Decimal) (*model.OrderRes, error)
 	OrderWithContext(ctx context.Context, symbol consts.Symbol, side consts.Side, executionType consts.ExecutionType, price, size decimal.Decimal) (*model.OrderRes, error)
+	OrderWithRequest(req model.OrderReq) (*model.OrderRes, error)
+	OrderWithRequestWithContext(ctx context.Context, req model.OrderReq) (*model.OrderRes, error)
 }
 
 func newOrder(apiKey, secretKey string) order {
@@ -42,6 +44,24 @@ func (c *order) OrderWithContext(ctx context.Context, symbol consts.Symbol, side
 
 	if executionType == consts.ExecutionTypeLIMIT {
 		req.Price = &price
+	}
+
+	return c.OrderWithRequestWithContext(ctx, req)
+}
+
+// OrderWithRequest places a new order described by req using a background context.
+// Use it to set fields that Order does not take, such as ClientOrderID.
+func (c *order) OrderWithRequest(req model.OrderReq) (*model.OrderRes, error) {
+	return c.OrderWithRequestWithContext(context.Background(), req)
+}
+
+// OrderWithRequestWithContext places a new order described by req using the provided context.
+// req is sent as is: set Price for LIMIT and STOP orders.
+func (c *order) OrderWithRequestWithContext(ctx context.Context, req model.OrderReq) (*model.OrderRes, error) {
+	if req.ClientOrderID != "" {
+		if err := validateClientOrderID(req.ClientOrderID); err != nil {
+			return nil, fmt.Errorf("[order]error:%w", err)
+		}
 	}
 
 	res, err := c.Post(ctx, req, "/v1/order")

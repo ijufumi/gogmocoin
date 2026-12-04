@@ -14,6 +14,8 @@ import (
 type CloseOrder interface {
 	CloseOrder(positionID int64, symbol consts.Symbol, side consts.Side, executionType consts.ExecutionType, price, size decimal.Decimal) (*model.CloseOrderRes, error)
 	CloseOrderWithContext(ctx context.Context, positionID int64, symbol consts.Symbol, side consts.Side, executionType consts.ExecutionType, price, size decimal.Decimal) (*model.CloseOrderRes, error)
+	CloseOrderWithRequest(req model.CloseOrderReq) (*model.CloseOrderRes, error)
+	CloseOrderWithRequestWithContext(ctx context.Context, req model.CloseOrderReq) (*model.CloseOrderRes, error)
 }
 
 func newCloseOrder(apiKey, secretKey string) closeOrder {
@@ -45,6 +47,25 @@ func (c *closeOrder) CloseOrderWithContext(ctx context.Context, positionID int64
 
 	if executionType == consts.ExecutionTypeLIMIT {
 		req.Price = &price
+	}
+
+	return c.CloseOrderWithRequestWithContext(ctx, req)
+}
+
+// CloseOrderWithRequest closes the positions described by req using a background context.
+// Use it to set fields that CloseOrder does not take, such as ClientOrderID or several
+// settle positions.
+func (c *closeOrder) CloseOrderWithRequest(req model.CloseOrderReq) (*model.CloseOrderRes, error) {
+	return c.CloseOrderWithRequestWithContext(context.Background(), req)
+}
+
+// CloseOrderWithRequestWithContext closes the positions described by req using the provided
+// context. req is sent as is: set Price for LIMIT and STOP orders.
+func (c *closeOrder) CloseOrderWithRequestWithContext(ctx context.Context, req model.CloseOrderReq) (*model.CloseOrderRes, error) {
+	if req.ClientOrderID != "" {
+		if err := validateClientOrderID(req.ClientOrderID); err != nil {
+			return nil, fmt.Errorf("[CloseOrder]error:%w", err)
+		}
 	}
 
 	res, err := c.Post(ctx, req, "/v1/closeOrder")
