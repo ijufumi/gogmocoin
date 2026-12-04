@@ -25,12 +25,15 @@
   },
   "overrides": {
     "@actions/http-client": {
-      "undici": "^6.27.0"
+      "undici": "^6.29.1"
     },
     "@semantic-release/github": {
-      "undici": "^7.28.0"
+      "undici": "^7.30.1"
     },
-    "npm": "^11.17.0"
+    "npm": "^11.21.3",
+    "handlebars": "^4.7.10",
+    "fast-uri": "^3.1.9",
+    "js-yaml": "^4.3.2"
   },
   "release": {
     "plugins": [
