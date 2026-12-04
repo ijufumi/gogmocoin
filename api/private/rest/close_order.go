@@ -43,7 +43,7 @@ func (c *closeOrder) CloseOrderWithContext(ctx context.Context, positionID int64
 		}},
 	}
 
-	if executionType == consts.ExecutionTypeLIMIT {
+	if needsPrice(executionType) {
 		req.Price = &price
 	}
 

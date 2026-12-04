@@ -40,7 +40,7 @@ func (c *order) OrderWithContext(ctx context.Context, symbol consts.Symbol, side
 		Size:          size,
 	}
 
-	if executionType == consts.ExecutionTypeLIMIT {
+	if needsPrice(executionType) {
 		req.Price = &price
 	}
 
