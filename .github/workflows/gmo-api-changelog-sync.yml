@@ -97,6 +97,6 @@ jobs:
           # 外部ドキュメントの内容を読むので、push 先や実行できるコマンドを必要な範囲に絞る
           claude_args: >-
             --allowedTools
-            "Skill,Read,Edit,Write,Glob,Grep,TodoWrite,Bash(python3 -I .claude/skills/gmocoin-api-changelog-sync/scripts/gmo_docs.py *),Bash(go build *),Bash(go vet *),Bash(go test *),Bash(gofmt *),Bash(git status*),Bash(git diff*),Bash(git log *),Bash(git switch -c feat/gmo-api-changelog-*),Bash(git add *),Bash(git commit *),Bash(git restore *),Bash(git reset --hard HEAD),Bash(git push -u origin feat/gmo-api-changelog-*),Bash(gh pr create *),Bash(gh pr list *),Bash(gh issue create *),Bash(gh issue list *)"
+            "Skill,Read,Edit,Write,Glob,Grep,TodoWrite,Bash(python3 -I .claude/skills/gmocoin-api-changelog-sync/scripts/gmo_docs.py *),Bash(go build *),Bash(go vet *),Bash(go test *),Bash(gofmt *),Bash(git status*),Bash(git diff*),Bash(git log *),Bash(git switch -c feat/gmo-api-changelog-*),Bash(git add *),Bash(git commit *),Bash(git restore *),Bash(git reset --hard HEAD),Bash(git push -u origin HEAD),Bash(gh pr create *),Bash(gh pr list *),Bash(gh issue create *),Bash(gh issue list *)"
             --disallowedTools
-            "WebFetch,WebSearch,Bash(git -c *),Bash(git config *),Bash(git push origin main*),Bash(go run *),Bash(go generate *)"
+            "WebFetch,WebSearch,Bash(git -c *),Bash(git config *),Bash(git push origin main*),Bash(go run *),Bash(go generate *),Bash(git push *:*),Edit(.git/**),Write(.git/**)"

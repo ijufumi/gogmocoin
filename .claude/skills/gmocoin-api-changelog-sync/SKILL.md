@@ -202,7 +202,7 @@ CI では誰も質問に答えられないので、確認を求める代わり�
   - タイトル: `[GMO API changelog] YYYY-MM-DD: <変更の要約>`
   - 本文: 更新履歴の該当項目、`section` で読んだ仕様の要点、影響するファイル、判断が要る点と選択肢
     （推奨があれば理由つきで）、「ローカルでこのスキルを使って取り込んでください」という案内。
-- **自動で進めた日付があれば PR を作る**。`git push -u origin <branch>` の後、
+- **自動で進めた日付があれば PR を作る**。`git switch -c feat/gmo-api-changelog-<日付>` で切ったブランチを `git push -u origin HEAD` で push した後、
   `gh pr create --base main` で PR を開く。
   - タイトル: `feat: support GMO Coin API changes up to YYYY-MM-DD` など、含まれるコミットの一番強い種別に合わせる。
   - 本文: 手順3の計画表（取り込んだ日付）、要判断として Issue に回した日付と Issue へのリンク、
