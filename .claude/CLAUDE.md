@@ -18,7 +18,7 @@ Linting uses `golangci-lint` (run via CI, install locally with `go install githu
 
 ## Commit Convention
 
-Uses **conventional commits** enforced by commitlint + husky. Commit messages must follow the format: `type: description` (e.g., `feat: add new endpoint`, `fix: correct symbol parsing`). Semantic-release auto-publishes GitHub releases from `main`.
+Uses **conventional commits** enforced by commitlint: locally via a husky `commit-msg` hook (`.husky/commit-msg`, installed by `npm install`), and on pull requests via `.github/workflows/commitlint.yml`. Commit messages must follow the format: `type: description` (e.g., `feat: add new endpoint`, `fix: correct symbol parsing`), with body lines of at most 100 characters. Semantic-release auto-publishes GitHub releases from `main` (release CI runs on Node.js 26).
 
 ## Architecture
 
