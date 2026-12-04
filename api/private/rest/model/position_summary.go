@@ -10,8 +10,8 @@ import (
 type PositionSummaryRes struct {
 	Data struct {
 		List []struct {
-			consts.Symbol       `json:"symbol"`
-			consts.Side         `json:"side"`
+			Symbol              consts.Symbol   `json:"symbol"`
+			Side                consts.Side     `json:"side"`
 			SumPositionQuantity decimal.Decimal `json:"sumPositionQuantity"`
 			SumOrderQuantity    decimal.Decimal `json:"sumOrderQuantity"`
 			AveragePositionRate decimal.Decimal `json:"averagePositionRate"`

@@ -12,7 +12,7 @@ type AccountTradingVolumeRes struct {
 		JpyVolume decimal.Decimal  `json:"jpyVolume"`
 		TierLevel consts.TierLevel `json:"tierLevel"`
 		Limit     []struct {
-			consts.Symbol      `json:"symbol"`
+			Symbol             consts.Symbol   `json:"symbol"`
 			TodayLimitOpenSize decimal.Decimal `json:"todayLimitOpenSize"`
 			TakerFee           decimal.Decimal `json:"takerFee"`
 			MakerFee           decimal.Decimal `json:"makerFee"`

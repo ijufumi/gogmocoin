@@ -22,16 +22,16 @@ func NewTradesReq(command consts.WebSocketCommand, channel consts.WebSocketChann
 // TradesReq is request of trades.
 type TradesReq struct {
 	model.WebsocketRequestCommon
-	consts.Symbol `json:"symbol"`
-	Option        *consts.Option `json:"option,omitempty"`
+	Symbol consts.Symbol  `json:"symbol"`
+	Option *consts.Option `json:"option,omitempty"`
 }
 
 // TradesRes is response of trades.
 type TradesRes struct {
 	model.ResponseCommon
-	Price         decimal.Decimal `json:"price"`
-	consts.Side   `json:"side"`
-	Size          decimal.Decimal `json:"size"`
-	Timestamp     time.Time       `json:"timestamp"`
-	consts.Symbol `json:"symbol"`
+	Price     decimal.Decimal `json:"price"`
+	Side      consts.Side     `json:"side"`
+	Size      decimal.Decimal `json:"size"`
+	Timestamp time.Time       `json:"timestamp"`
+	Symbol    consts.Symbol   `json:"symbol"`
 }
