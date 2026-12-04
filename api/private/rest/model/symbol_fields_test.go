@@ -85,3 +85,16 @@ func Test_UnmarshalPositionSummaryRes(t *testing.T) {
 	assert.Equal(t, consts.SideBUY, p.Side)
 	assert.Equal(t, "11.6999", p.SumPositionQuantity.String())
 }
+
+func Test_UnmarshalOrdersRes_CollateralLiquidation(t *testing.T) {
+	body := `{"status":0,"data":{"list":[{
+		"orderId":223456789,"rootOrderId":223456789,"symbol":"BTC","side":"SELL",
+		"orderType":"NORMAL","executionType":"LIMIT","settleType":"OPEN","size":"0.02",
+		"executedSize":"0","price":"1430001","losscutPrice":"0","status":"CANCELED",
+		"cancelType":"COLLATERAL_LIQUIDATION","timeInForce":"FAS","timestamp":"2020-10-14T20:18:59.343Z"
+	}]},"responsetime":"2019-03-19T02:15:06.059Z"}`
+
+	var res OrdersRes
+	assert.NoError(t, json.Unmarshal([]byte(body), &res))
+	assert.Equal(t, consts.CancelTypeCollateralLiquidation, res.Data.List[0].CancelType)
+}

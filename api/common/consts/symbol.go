@@ -26,6 +26,9 @@ const (
 	// SymbolOMG is the spot trading symbol for OMG Network.
 	SymbolOMG = Symbol("OMG")
 	// SymbolXTZ is the spot trading symbol for Tezos.
+	//
+	// Deprecated: GMO Coin stopped handling XTZ on 2026-07-25 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolXTZ = Symbol("XTZ")
 	// SymbolDOT is the spot trading symbol for Polkadot.
 	SymbolDOT = Symbol("DOT")
@@ -77,6 +80,9 @@ const (
 	// SymbolJPY is the symbol for Japanese Yen.
 	SymbolJPY = Symbol("JPY")
 	// SymbolFLR is the spot trading symbol for Flare.
+	//
+	// Deprecated: GMO Coin stopped handling FLR on 2026-07-25 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolFLR = Symbol("FLR")
 	// SymbolFIL is the spot trading symbol for Filecoin.
 	SymbolFIL = Symbol("FIL")
