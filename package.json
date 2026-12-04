@@ -18,8 +18,8 @@
   },
   "homepage": "https://github.com/ijufumi/gogmocoin#readme",
   "devDependencies": {
-    "@commitlint/cli": "^20.1.0",
-    "@commitlint/config-conventional": "^20.0.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
     "semantic-release": "^26.0.1"
   },
