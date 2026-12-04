@@ -42,7 +42,7 @@ func (c *closeBulkOrder) CloseBulkOrderWithContext(ctx context.Context, symbol c
 		Size:          size,
 	}
 
-	if executionType == consts.ExecutionTypeLIMIT {
+	if needsPrice(executionType) {
 		request.Price = &price
 	}
 
