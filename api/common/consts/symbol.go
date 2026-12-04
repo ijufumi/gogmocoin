@@ -85,10 +85,19 @@ const (
 	// kept so that older order and execution history can still be decoded.
 	SymbolFLR = Symbol("FLR")
 	// SymbolFIL is the spot trading symbol for Filecoin.
+	//
+	// Deprecated: GMO Coin stopped handling FIL on 2026-11-07 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolFIL = Symbol("FIL")
 	// SymbolSAND is the spot trading symbol for The Sandbox.
+	//
+	// Deprecated: GMO Coin stopped handling SAND on 2026-11-07 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolSAND = Symbol("SAND")
 	// SymbolCHZ is the spot trading symbol for Chiliz.
+	//
+	// Deprecated: GMO Coin stopped handling CHZ on 2026-11-07 (API changelog). The constant is
+	// kept so that older order and execution history can still be decoded.
 	SymbolCHZ = Symbol("CHZ")
 	// SymbolSUI is the spot trading symbol for Sui.
 	SymbolSUI = Symbol("SUI")
