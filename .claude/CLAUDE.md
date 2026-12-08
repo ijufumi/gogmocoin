@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Go wrapper library for the [GMO Coin API](https://api.coin.z.com/docs) — a Japanese cryptocurrency exchange. Module path: `github.com/ijufumi/gogmocoin/v2`. Requires Go 1.27+.
+Go wrapper library for the [GMO Coin API](https://api.coin.z.com/docs) — a Japanese cryptocurrency exchange. Module path: `github.com/ijufumi/gogmocoin/v2`. Requires Go 1.26+.
 
 ## Build & Test Commands
 
